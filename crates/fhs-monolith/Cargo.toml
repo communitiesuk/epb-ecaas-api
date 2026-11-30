@@ -27,9 +27,5 @@ lto = true
 # use a single thread for code generation - allows maximum optimisation visibility
 codegen-units = 1
 
-[[bin]]
-name = "fhs-monolith"
-path = "src/main.rs"
-
 [lints.rust]
 linker_messages = "allow"
