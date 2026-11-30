@@ -3,12 +3,14 @@ use ecaas_api_lambda_common::errors::UnsupportedBodyError;
 use ecaas_api_lambda_common::extract_aws_request_id;
 use flate2::Compression;
 use flate2::write::GzEncoder;
+use home_energy_model::ParkingLotRwLock as RwLock;
 use home_energy_model::errors::HemError;
 use home_energy_model::output_writer::SinkOutputWriter;
 use home_energy_model::{CalculationResult, RunInput, run_project_from_input_file};
 use lambda_http::{Body, Error, Request, Response};
 use serde_json::json;
 use std::io::BufReader;
+use std::sync::Arc;
 
 /// This is the main body for the function.
 /// Write your code inside it.
@@ -30,7 +32,7 @@ pub(crate) async fn function_handler(event: Request) -> Result<Response<Body>, E
     let output_writer = SinkOutputWriter {};
 
     match run_project_from_input_file(
-        RunInput::Read(Box::new(BufReader::new(input))),
+        RunInput::Read(Arc::new(RwLock::new(BufReader::new(input)))),
         &output_writer,
         None,
         None,
