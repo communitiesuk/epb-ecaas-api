@@ -1,3 +1,4 @@
+use aws_config::BehaviorVersion;
 use aws_sdk_sfn::Client as AwsStepFunctionClient;
 use ecaas_api_fhs_common::FhsMeta;
 use ecaas_api_fhs_common::dynamodb::get_global_dynamodb_client;
@@ -44,7 +45,7 @@ pub async fn function_handler(
         }
     };
 
-    let aws_config = aws_config::load_from_env().await;
+    let aws_config = aws_config::load_defaults(BehaviorVersion::latest()).await;
 
     let sfn_client = AwsStepFunctionClient::new(&aws_config);
 
