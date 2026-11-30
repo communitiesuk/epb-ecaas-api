@@ -179,9 +179,9 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
 name = "ahash"
-version = "0.8.14"
+version = "0.8.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "54dae3d1d7b8956f3506c4e999a74e77f932a59153ccf38ab8cf96db74bb9dc0"
+checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
 dependencies = [
  "cfg-if",
  "getrandom 0.4.3",
@@ -296,9 +296,9 @@ dependencies = [
 
 [[package]]
 name = "arrayvec"
-version = "0.7.8"
+version = "0.7.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
+checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
 
 [[package]]
 name = "async-stream"
@@ -1413,7 +1413,7 @@ dependencies = [
  "aws-sdk-dynamodb",
  "chrono",
  "enum-assoc",
- "home-energy-model-wrapper-fhs 1.0.0-alpha-9 (git+https://github.com/communitiesuk/epb-hem-wrapper-fhs?branch=1_0_0a9)",
+ "home-energy-model-wrapper-fhs",
  "json-pointer",
  "lambda_http",
  "resolve-products",
@@ -1434,7 +1434,7 @@ dependencies = [
  "aws-sdk-sfn",
  "ecaas-api-fhs-common",
  "ecaas-api-lambda-common",
- "home-energy-model-wrapper-fhs 1.0.0-alpha-9 (git+https://github.com/communitiesuk/epb-hem-wrapper-fhs?branch=hem_runner)",
+ "home-energy-model-wrapper-fhs",
  "lambda_http",
  "openssl",
  "resolve-products",
@@ -1448,7 +1448,8 @@ version = "0.1.0"
 dependencies = [
  "ecaas-api-fhs-common",
  "ecaas-api-lambda-common",
- "home-energy-model-wrapper-fhs 1.0.0-alpha-9 (git+https://github.com/communitiesuk/epb-hem-wrapper-fhs?branch=1_0_0a9)",
+ "home-energy-model",
+ "home-energy-model-wrapper-fhs",
  "lambda_http",
  "openssl",
  "resolve-products",
@@ -1462,7 +1463,7 @@ version = "0.1.0"
 dependencies = [
  "ecaas-api-lambda-common",
  "flate2",
- "home-energy-model 1.0.0-alpha-9 (git+https://github.com/communitiesuk/epb-home-energy-model?branch=1_0_0a9)",
+ "home-energy-model",
  "lambda_http",
  "openssl",
  "serde_json",
@@ -2088,52 +2089,7 @@ dependencies = [
 [[package]]
 name = "home-energy-model"
 version = "1.0.0-alpha-9"
-source = "git+https://github.com/communitiesuk/epb-home-energy-model?branch=1_0_0a9#910c0035e4c59f9eed80e1165b4fff1dd65f893e"
-dependencies = [
- "accurate",
- "anyhow",
- "approx",
- "arc-swap",
- "arcstr",
- "argmin",
- "atomic_float",
- "bounded-vec-deque",
- "chrono",
- "convert_case 0.12.0",
- "csv",
- "delegate",
- "educe",
- "either",
- "eqsolver",
- "erased-serde",
- "formatx",
- "indexmap 2.14.2",
- "interp",
- "itertools 0.15.0",
- "jsonschema 0.61.2",
- "monostate",
- "nalgebra 0.34.2",
- "ordered-float 5.5.1",
- "parking_lot 0.13.0",
- "petgraph",
- "polyfit-rs",
- "serde",
- "serde-aux",
- "serde-enum-str",
- "serde_fields",
- "serde_json",
- "serde_repr",
- "serde_valid",
- "serde_with",
- "smallvec",
- "thiserror 2.0.21",
- "tracing",
-]
-
-[[package]]
-name = "home-energy-model"
-version = "1.0.0-alpha-9"
-source = "git+https://github.com/communitiesuk/epb-home-energy-model.git?branch=hem_runner_wip#8a3e12a5c897872870d37d0257da4e3062eae857"
+source = "git+https://github.com/communitiesuk/epb-home-energy-model?branch=1_0_0a9#4cba40978f01d825d4a61ec18c3090cb21902426"
 dependencies = [
  "accurate",
  "anyhow",
@@ -2156,13 +2112,14 @@ dependencies = [
  "indexmap 2.14.2",
  "interp",
  "itertools 0.15.0",
- "jsonschema 0.61.2",
+ "jsonschema 0.63.2",
  "monostate",
- "nalgebra 0.34.2",
+ "nalgebra 0.35.0",
  "ordered-float 5.5.1",
  "parking_lot 0.13.0",
  "petgraph",
  "polyfit-rs",
+ "rayon",
  "serde",
  "serde-aux",
  "serde-enum-str",
@@ -2175,48 +2132,19 @@ dependencies = [
  "thiserror 2.0.21",
  "tokio",
  "tracing",
- "trait-variant",
 ]
 
 [[package]]
 name = "home-energy-model-wrapper-fhs"
 version = "1.0.0-alpha-9"
-source = "git+https://github.com/communitiesuk/epb-hem-wrapper-fhs?branch=1_0_0a9#9588f00617a6e39825b2f30ef17fee89a80758ae"
+source = "git+https://github.com/communitiesuk/epb-hem-wrapper-fhs?branch=1_0_0a9#1ebe070fafd686d795f55189f0244340ecba7113"
 dependencies = [
  "accurate",
  "anyhow",
  "approx",
  "bitflags",
  "csv",
- "home-energy-model 1.0.0-alpha-9 (git+https://github.com/communitiesuk/epb-home-energy-model?branch=1_0_0a9)",
- "indexmap 2.14.2",
- "itertools 0.15.0",
- "jsonschema 0.61.2",
- "parking_lot 0.13.0",
- "partial_application",
- "rand_mt",
- "rand_pcg",
- "rayon",
- "serde",
- "serde_json",
- "serde_valid",
- "strum",
- "strum_macros",
- "thiserror 2.0.21",
- "tracing",
-]
-
-[[package]]
-name = "home-energy-model-wrapper-fhs"
-version = "1.0.0-alpha-9"
-source = "git+https://github.com/communitiesuk/epb-hem-wrapper-fhs?branch=hem_runner#5bce5b57bb386a485c0a74d2577f57afa7930a8e"
-dependencies = [
- "accurate",
- "anyhow",
- "approx",
- "bitflags",
- "csv",
- "home-energy-model 1.0.0-alpha-9 (git+https://github.com/communitiesuk/epb-home-energy-model.git?branch=hem_runner_wip)",
+ "home-energy-model",
  "indexmap 2.14.2",
  "itertools 0.15.0",
  "jsonschema 0.61.2",
@@ -2629,9 +2557,9 @@ dependencies = [
 
 [[package]]
 name = "ipnet"
-version = "2.12.2"
+version = "2.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "791930b43c0d5973160d90a8f3894509f2b273430f5c5c73b668636d0287c5c0"
+checksum = "007d6e6b91097094791302ccc6cd0588e0700ddac5c6829035bcd71eff4dc433"
 
 [[package]]
 name = "itertools"
@@ -2863,6 +2791,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "jsonschema"
+version = "0.63.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b0802aebc749a4ef12e76aee083622b100249be0dc6d2103d84bbb2f7936a1ae"
+dependencies = [
+ "ahash",
+ "bytecount",
+ "data-encoding",
+ "email_address",
+ "fancy-regex 0.20.2",
+ "fraction",
+ "getrandom 0.3.4",
+ "itoa",
+ "jsonschema-macros 0.63.2",
+ "jsonschema-regex 0.63.2",
+ "jsonschema-value 0.63.2",
+ "num-cmp",
+ "num-traits",
+ "percent-encoding",
+ "referencing 0.63.2",
+ "regex",
+ "serde",
+ "serde_json",
+ "strum",
+ "unicode-general-category",
+ "uuid-simd",
+]
+
+[[package]]
 name = "jsonschema-macros"
 version = "0.60.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2879,6 +2836,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e3467cc02f0e5de53d77834726a4744c61bdd239336ae49902ff0cbf1842d930"
 dependencies = [
  "jsonschema-macros-core 0.61.2",
+ "proc-macro2",
+]
+
+[[package]]
+name = "jsonschema-macros"
+version = "0.63.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dc966dda1f1cb11ac08995cebca9271c645e5d2f9011490ff9010f57b1f2d634"
+dependencies = [
+ "jsonschema-macros-core 0.63.2",
  "proc-macro2",
 ]
 
@@ -2921,6 +2888,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "jsonschema-macros-core"
+version = "0.63.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "50d9179401ec1a76a95aee600bed6b1b9ed19eaa9a03a2eb725e6ced8d9bf5fc"
+dependencies = [
+ "fancy-regex 0.20.2",
+ "indexmap 2.14.2",
+ "jsonschema-regex 0.63.2",
+ "percent-encoding",
+ "proc-macro-crate",
+ "proc-macro2",
+ "quote",
+ "referencing 0.63.2",
+ "regex",
+ "serde_json",
+ "syn 3.0.10",
+]
+
+[[package]]
 name = "jsonschema-regex"
 version = "0.60.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2934,6 +2920,15 @@ name = "jsonschema-regex"
 version = "0.61.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7e41151614b6c927e21982be8bef5a26741ae5a0ae6a781eedee2aa930a980e6"
+dependencies = [
+ "regex-syntax",
+]
+
+[[package]]
+name = "jsonschema-regex"
+version = "0.63.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ba1527289dfcb1400df61b5c591218e8e30031376671f611faecb5b9a1ff4987"
 dependencies = [
  "regex-syntax",
 ]
@@ -2960,6 +2955,23 @@ name = "jsonschema-value"
 version = "0.61.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1515b9a91134ef67d7bac95c2d76fbc7e383c4c55ee544204ceec8088f881fef"
+dependencies = [
+ "ahash",
+ "bytecount",
+ "fraction",
+ "getrandom 0.3.4",
+ "memchr",
+ "num-cmp",
+ "num-traits",
+ "serde_json",
+ "zmij",
+]
+
+[[package]]
+name = "jsonschema-value"
+version = "0.63.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a95285ab129d630f01cf2f1345c28662116340fac1a35eb0795e5dbbf0ef990d"
 dependencies = [
  "ahash",
  "bytecount",
@@ -4147,6 +4159,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "referencing"
+version = "0.63.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "858eb92e3a3c1d120695a04d5c6e8861915ee4394b8f77c90adbf686d6ddbf6e"
+dependencies = [
+ "ahash",
+ "fluent-uri",
+ "getrandom 0.3.4",
+ "hashbrown 0.17.2",
+ "itoa",
+ "micromap",
+ "parking_lot 0.12.5",
+ "percent-encoding",
+ "serde_json",
+]
+
+[[package]]
 name = "regex"
 version = "1.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4221,7 +4250,7 @@ dependencies = [
 [[package]]
 name = "resolve-products"
 version = "0.1.0"
-source = "git+https://github.com/communitiesuk/epb-ecaas-pcdb.git?branch=1_0_0a9#fb0a0b2a408387cbe2d919d99fe1f239c63557d9"
+source = "git+https://github.com/communitiesuk/epb-ecaas-pcdb.git?branch=1_0_0a9#e1c9ab09c42bf3fa2f859827d4d247e93ca0ebc2"
 dependencies = [
  "aws-sdk-dynamodb",
  "itertools 0.15.0",
@@ -5407,17 +5436,6 @@ dependencies = [
  "tracing-core",
  "tracing-log",
  "tracing-serde",
-]
-
-[[package]]
-name = "trait-variant"
-version = "0.1.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b19a4867a870f6edc4c283f2b455804b1879c0baf0e642f26b03ed8ee262d9d3"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
 ]
 
 [[package]]

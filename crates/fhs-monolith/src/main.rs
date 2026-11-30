@@ -7,6 +7,7 @@ use ecaas_api_lambda_common::errors::UnsupportedBodyError;
 use ecaas_api_lambda_common::{
     create_sentry_guard, extract_aws_request_id, set_tracing_subscriber,
 };
+use home_energy_model::runner::rayon::RayonRunner;
 use home_energy_model_wrapper_fhs::{FhsFlags, SinkOutputWriter, run_wrappers};
 use lambda_http::{Body, Error, Request, Response, run, service_fn};
 use resolve_products::resolve_products;
@@ -42,7 +43,9 @@ async fn function_handler(event: Request) -> Result<Response<Body>, Error> {
         }
     };
 
-    let resp = match run_wrappers(input, &output, None, None, &FhsFlags::FHS_COMPLIANCE, false, false, false, &[]) {
+    let rayon_hem_runner = RayonRunner::new(output.clone(), None, None);
+
+    let resp = match run_wrappers(input, &output, &rayon_hem_runner, None, None, &FhsFlags::FHS_COMPLIANCE, false, false, false, &[]).await {
         Ok(Some(resp)) => Response::builder()
             .status(200)
             .header("Content-Type", "application/json")
