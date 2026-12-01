@@ -9,9 +9,10 @@ use ecaas_api_lambda_common::{
 };
 use home_energy_model::runner::rayon::RayonRunner;
 use home_energy_model_wrapper_fhs::{FhsFlags, SinkOutputWriter, run_wrappers};
-use lambda_http::{Body, Error, Request, Response, run, service_fn};
+use lambda_http::{Body, Error, Request, Response, run, service_fn, tracing};
 use resolve_products::resolve_products;
 use serde_json::json;
+use std::sync::Once;
 
 async fn function_handler(event: Request) -> Result<Response<Body>, Error> {
     // Extract some useful information from the request
@@ -75,6 +76,8 @@ async fn function_handler(event: Request) -> Result<Response<Body>, Error> {
 fn main() -> Result<(), Error> {
     set_tracing_subscriber()?;
 
+    init_thread_pool(get_worker_count());
+
     let _guard = create_sentry_guard(ERROR_REPORTING_APP_PREFIX);
 
     tokio::runtime::Builder::new_multi_thread()
@@ -84,4 +87,22 @@ fn main() -> Result<(), Error> {
         .block_on(async { run(service_fn(function_handler)).await })?;
 
     Ok(())
+}
+
+static INIT_RAYON_THREAD_POOL: Once = Once::new();
+
+fn get_worker_count() -> usize {
+    let cpus = num_cpus::get().clamp(1, 6);
+
+    tracing::info!("Using {} workers in Lambda invocation", cpus);
+
+    cpus
+}
+
+fn init_thread_pool(workers: usize) {
+    INIT_RAYON_THREAD_POOL.call_once(|| {
+        let _ = rayon::ThreadPoolBuilder::new()
+            .num_threads(workers)
+            .build_global();
+    });
 }
