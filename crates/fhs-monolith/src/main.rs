@@ -10,9 +10,13 @@ use ecaas_api_lambda_common::{
 use home_energy_model::runner::rayon::RayonRunner;
 use home_energy_model_wrapper_fhs::{FhsFlags, SinkOutputWriter, run_wrappers};
 use lambda_http::{Body, Error, Request, Response, run, service_fn, tracing};
+use mimalloc::MiMalloc;
 use resolve_products::resolve_products;
 use serde_json::json;
 use std::sync::Once;
+
+#[global_allocator]
+static GLOBAL: MiMalloc = MiMalloc;
 
 async fn function_handler(event: Request) -> Result<Response<Body>, Error> {
     // Extract some useful information from the request
@@ -80,7 +84,7 @@ fn main() -> Result<(), Error> {
 
     let _guard = create_sentry_guard(ERROR_REPORTING_APP_PREFIX);
 
-    tokio::runtime::Builder::new_multi_thread()
+    tokio::runtime::Builder::new_current_thread()
         .enable_all()
         .build()
         .unwrap()
