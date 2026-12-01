@@ -1,9 +1,8 @@
 use ecaas_api_lambda_common::set_tracing_subscriber;
-use http_handler::function_handler;
-use lambda_http::{Error, run, service_fn};
+use event_handler::function_handler;
+use lambda_runtime::{Error, run, service_fn};
 
-mod errors;
-mod http_handler;
+mod event_handler;
 
 #[tokio::main]
 async fn main() -> Result<(), Error> {
