@@ -2076,7 +2076,7 @@ dependencies = [
 [[package]]
 name = "home-energy-model"
 version = "1.0.0-alpha-9"
-source = "git+https://github.com/communitiesuk/epb-home-energy-model?branch=1_0_0a9#a2d65cfc0324029ad5d1d531a60d019f087b98ba"
+source = "git+https://github.com/communitiesuk/epb-home-energy-model?branch=1_0_0a9#521ff43e86ecf13fb10a54755f69ba460d6b75f5"
 dependencies = [
  "accurate",
  "anyhow",
@@ -2124,7 +2124,7 @@ dependencies = [
 [[package]]
 name = "home-energy-model-wrapper-fhs"
 version = "1.0.0-alpha-9"
-source = "git+https://github.com/communitiesuk/epb-hem-wrapper-fhs?branch=1_0_0a9#b6560b68da795e475aeea1946d1e9644aebb160c"
+source = "git+https://github.com/communitiesuk/epb-hem-wrapper-fhs?branch=1_0_0a9#8fc6986dc94b088482d9c248fb43d6bcd87260eb"
 dependencies = [
  "accurate",
  "anyhow",
