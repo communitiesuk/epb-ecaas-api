@@ -5,8 +5,7 @@ use lambda_http::{Error, run, service_fn};
 
 mod http_handler;
 
-#[tokio::main]
-async fn main() -> Result<(), Error> {
+fn main() -> Result<(), Error> {
     set_tracing_subscriber()?;
 
     let _guard = create_sentry_guard(ERROR_REPORTING_APP_PREFIX);
