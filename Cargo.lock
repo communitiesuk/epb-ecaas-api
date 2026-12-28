@@ -462,9 +462,9 @@ dependencies = [
 
 [[package]]
 name = "aws-sdk-sfn"
-version = "1.132.0"
+version = "1.133.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "861d49ed27de4f8025b869b8f1bd20ad9ebd924a4217606f57e9f66697c4e480"
+checksum = "e86b50663829fa2e30f9f0f36a1b150d8a35cfea3122c3789300cc95f641253b"
 dependencies = [
  "arc-swap",
  "aws-credential-types",
