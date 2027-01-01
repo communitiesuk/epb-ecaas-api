@@ -279,7 +279,7 @@ dependencies = [
  "paste",
  "rand 0.9.5",
  "rand_xoshiro",
- "thiserror 2.0.23",
+ "thiserror 2.0.27",
  "web-time",
 ]
 
@@ -295,7 +295,7 @@ dependencies = [
  "num-integer",
  "num-traits",
  "rand 0.9.5",
- "thiserror 2.0.23",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -1463,7 +1463,7 @@ version = "0.1.0"
 dependencies = [
  "lambda_http",
  "sentry",
- "thiserror 2.0.23",
+ "thiserror 2.0.27",
  "tracing",
  "tracing-subscriber",
 ]
@@ -1563,7 +1563,7 @@ dependencies = [
  "num-traits",
  "rand 0.10.5",
  "rand_distr",
- "thiserror 2.0.23",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -2108,7 +2108,7 @@ dependencies = [
  "serde_valid",
  "serde_with",
  "smallvec",
- "thiserror 2.0.23",
+ "thiserror 2.0.27",
  "tokio",
  "tracing",
 ]
@@ -2137,7 +2137,7 @@ dependencies = [
  "serde_valid",
  "strum",
  "strum_macros",
- "thiserror 2.0.23",
+ "thiserror 2.0.27",
  "tracing",
 ]
 
@@ -2668,7 +2668,7 @@ dependencies = [
  "pest_derive",
  "regex",
  "serde_json",
- "thiserror 2.0.23",
+ "thiserror 2.0.27",
 ]
 
 [[package]]
@@ -4267,7 +4267,7 @@ dependencies = [
  "serde_repr",
  "serde_valid",
  "this-error-from-box",
- "thiserror 2.0.23",
+ "thiserror 2.0.27",
  "tokio",
 ]
 
@@ -4590,7 +4590,7 @@ dependencies = [
  "rand 0.10.5",
  "serde",
  "serde_json",
- "thiserror 2.0.23",
+ "thiserror 2.0.27",
  "time",
  "url",
  "uuid",
@@ -5064,11 +5064,11 @@ dependencies = [
 
 [[package]]
 name = "thiserror"
-version = "2.0.23"
+version = "2.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9db61b622b9f55b89547fe01fd3aa62b9a706d134861ddb1756ee1ddab6749e2"
+checksum = "ea02127266918ef4da7ab8c4599b7fbd21e7bc6627fc2454b9834b3a17cfb7c6"
 dependencies = [
- "thiserror-impl 2.0.23",
+ "thiserror-impl 2.0.27",
 ]
 
 [[package]]
@@ -5084,13 +5084,14 @@ dependencies = [
 
 [[package]]
 name = "thiserror-impl"
-version = "2.0.23"
+version = "2.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "647b465dac7ed29b9fc76840e98499e8923b0a8f4c559590c8a5aead4a78422b"
+checksum = "8affb847cf9e2042115052c2c7103652ebffd3a83225849e2434b0266e7a0e1f"
 dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
+ "unicode-ident",
 ]
 
 [[package]]
